@@ -1,0 +1,834 @@
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Недостачи по кухне — март 2026</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, #f4f8fc 0%, #eef4f9 100%);
+      color: #1f2937;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 32px 20px 40px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0f172a, #1e3a5f);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #dbe4ee;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .search-box {
+      flex: 1 1 360px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #cfd8e3;
+      border-radius: 12px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s ease;
+      background: #f8fbff;
+    }
+
+    .search-box input:focus {
+      border-color: #2563eb;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+    }
+
+    .meta {
+      font-size: 14px;
+      color: #4b5563;
+      padding: 0 4px;
+      white-space: nowrap;
+    }
+
+    .table-card {
+      background: #ffffff;
+      border: 1px solid #dbe4ee;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    .table-wrap {
+      overflow: auto;
+      max-height: 75vh;
+    }
+
+    table {
+      width: 100%;
+      min-width: 1280px;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid #1f2d45;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    thead th:hover {
+      background: #16233a;
+    }
+
+    tbody td {
+      padding: 13px 16px;
+      border-bottom: 1px solid #edf2f7;
+      font-size: 14px;
+      line-height: 1.45;
+      vertical-align: top;
+      background: #ffffff;
+    }
+
+    tbody tr:hover td {
+      background: #f8fbff;
+    }
+
+    .num {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .point {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      border: 1px solid transparent;
+    }
+
+    .ch1 {
+      background: #e8f1ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
+    .ch2 {
+      background: #fff1f2;
+      color: #be123c;
+      border-color: #fecdd3;
+    }
+
+    .ch3 {
+      background: #ecfdf3;
+      color: #15803d;
+      border-color: #bbf7d0;
+    }
+
+    .ch5 {
+      background: #fff7ed;
+      color: #c2410c;
+      border-color: #fed7aa;
+    }
+
+    .ch6 {
+      background: #f5f3ff;
+      color: #6d28d9;
+      border-color: #ddd6fe;
+    }
+
+    .fk {
+      background: #f3f4f6;
+      color: #374151;
+      border-color: #d1d5db;
+    }
+
+    .sort-indicator {
+      margin-left: 6px;
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    .hidden-row {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 24px;
+      }
+
+      .container {
+        padding: 20px 12px 28px;
+      }
+
+      thead th,
+      tbody td {
+        padding: 12px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="header">
+      <h1>Недостачи по кухне за март 2026</h1>
+      <p>Большая таблица по сети: точка, продукт, количество, единица измерения, сумма и комментарий.</p>
+    </section>
+
+    <section class="controls">
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Поиск по точке, продукту, комментарию, количеству или сумме"
+        />
+      </div>
+      <div class="meta">Всего строк: <span id="totalRows">0</span></div>
+      <div class="meta">Показано: <span id="visibleRows">0</span></div>
+    </section>
+
+    <section class="table-card">
+      <div class="table-wrap">
+        <table id="inventoryTable">
+          <thead>
+            <tr>
+              <th data-type="text">Точка <span class="sort-indicator">↕</span></th>
+              <th data-type="text">Продукт <span class="sort-indicator">↕</span></th>
+              <th data-type="number">Кол-во <span class="sort-indicator">↕</span></th>
+              <th data-type="text">Ед. изм. <span class="sort-indicator">↕</span></th>
+              <th data-type="number">Сумма, руб. <span class="sort-indicator">↕</span></th>
+              <th data-type="text">Комментарий <span class="sort-indicator">↕</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="point"><span class="badge ch1">Склад Кухня ЧР1</span></td>
+              <td>Сыр творожный</td>
+              <td class="num" data-value="104.98">104,98</td>
+              <td>кг</td>
+              <td class="num" data-value="46831.89">46 831,89</td>
+              <td>Очень большой объем для сыра – перерасход при приготовлении.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch1">Склад Кухня ЧР1</span></td>
+              <td>Устрица дорогая</td>
+              <td class="num" data-value="209">209</td>
+              <td>шт</td>
+              <td class="num" data-value="30305.00">30 305,00</td>
+              <td>Вероятно ошибка при подсчете или путают при отдаче с дорогой устрицей.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch1">Склад Кухня ЧР1</span></td>
+              <td>Еж морской</td>
+              <td class="num" data-value="288">288</td>
+              <td>шт</td>
+              <td class="num" data-value="24146.82">24 146,82</td>
+              <td>Некорректный учет при приемке.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch1">Склад Кухня ЧР1</span></td>
+              <td>Креветки северные 70–90 в/м</td>
+              <td class="num" data-value="18.51">18,51</td>
+              <td>кг</td>
+              <td class="num" data-value="22787.85">22 787,85</td>
+              <td>Проверить нормы отхода и вложения в ТТК.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch1">Склад Кухня ЧР1</span></td>
+              <td>Сливки 22%</td>
+              <td class="num" data-value="41.50">41,50</td>
+              <td>л</td>
+              <td class="num" data-value="15419.65">15 419,65</td>
+              <td>Перманентная недостача.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch1">Склад Кухня ЧР1</span></td>
+              <td>Форель филе х/к</td>
+              <td class="num" data-value="6.94">6,94</td>
+              <td>кг</td>
+              <td class="num" data-value="11725.64">11 725,64</td>
+              <td>Вероятно погрешность в связи с заменой процента отхода.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch1">Склад Кухня ЧР1</span></td>
+              <td>Креветки ваннамей б/г 31/40 с/м</td>
+              <td class="num" data-value="11.30">11,30</td>
+              <td>кг</td>
+              <td class="num" data-value="10110.75">10 110,75</td>
+              <td>Проверить нормы отхода при разморозке и вложения в ТТК.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch1">Склад Кухня ЧР1</span></td>
+              <td>Соус Трюфельный п/ф ФК</td>
+              <td class="num" data-value="10.42">10,42</td>
+              <td>кг</td>
+              <td class="num" data-value="8658.75">8 658,75</td>
+              <td>Полуфабрикат часто проседает на стыке производства и списания.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch1">Склад Кухня ЧР1</span></td>
+              <td>Водоросли нори</td>
+              <td class="num" data-value="1.73">1,73</td>
+              <td>кг</td>
+              <td class="num" data-value="6717.78">6 717,78</td>
+              <td>Возможно неправильное снятие остатков.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch1">Склад Кухня ЧР1</span></td>
+              <td>Виола/шисо</td>
+              <td class="num" data-value="361">361</td>
+              <td>шт</td>
+              <td class="num" data-value="6318.03">6 318,03</td>
+              <td>Быстропортящийся товар, возможно недосписания.</td>
+            </tr>
+
+            <tr>
+              <td class="point"><span class="badge ch2">Склад Кухня ЧР2</span></td>
+              <td>Лосось филе на коже п/ф ФК</td>
+              <td class="num" data-value="33.99">33,99</td>
+              <td>кг</td>
+              <td class="num" data-value="60131.86">60 131,86</td>
+              <td>Критичный минус и почти на одной точке.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch2">Склад Кухня ЧР2</span></td>
+              <td>Огурцы</td>
+              <td class="num" data-value="146.33">146,33</td>
+              <td>кг</td>
+              <td class="num" data-value="28067.55">28 067,55</td>
+              <td>Скоропорт и большие объемы оборота.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch2">Склад Кухня ЧР2</span></td>
+              <td>Водоросли нори</td>
+              <td class="num" data-value="7.07">7,07</td>
+              <td>кг</td>
+              <td class="num" data-value="27508.47">27 508,47</td>
+              <td>Возможно неправильное снятие остатков.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch2">Склад Кухня ЧР2</span></td>
+              <td>Креветки северные 70–90 в/м</td>
+              <td class="num" data-value="19.75">19,75</td>
+              <td>кг</td>
+              <td class="num" data-value="24307.92">24 307,92</td>
+              <td>Повторяется по сети, нужен жесткий контроль порционирования.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch2">Склад Кухня ЧР2</span></td>
+              <td>Форель филе х/к</td>
+              <td class="num" data-value="14.75">14,75</td>
+              <td>кг</td>
+              <td class="num" data-value="24201.56">24 201,56</td>
+              <td>Дорогая рыба, важен учет нарезки и списания по факту.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch2">Склад Кухня ЧР2</span></td>
+              <td>Микрозелень</td>
+              <td class="num" data-value="3.68">3,68</td>
+              <td>кг</td>
+              <td class="num" data-value="23322.06">23 322,06</td>
+              <td>Очень дорогой скоропорт.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch2">Склад Кухня ЧР2</span></td>
+              <td>Краб клешни с/м</td>
+              <td class="num" data-value="7.26">7,26</td>
+              <td>кг</td>
+              <td class="num" data-value="22856.03">22 856,03</td>
+              <td>Высокая цена и повторяемость по сети.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch2">Склад Кухня ЧР2</span></td>
+              <td>Еж морской</td>
+              <td class="num" data-value="226.002">226,002</td>
+              <td>шт</td>
+              <td class="num" data-value="14376.68">14 376,68</td>
+              <td>Ошибка при приемке или не учтено списание.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch2">Склад Кухня ЧР2</span></td>
+              <td>Бульон Том Ям база п/ф ФК</td>
+              <td class="num" data-value="85.51">85,51</td>
+              <td>кг</td>
+              <td class="num" data-value="11924.42">11 924,42</td>
+              <td>Частая зона риска по документообороту.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch2">Склад Кухня ЧР2</span></td>
+              <td>Соус Трюфельный п/ф ФК</td>
+              <td class="num" data-value="11.68">11,68</td>
+              <td>кг</td>
+              <td class="num" data-value="9698.78">9 698,78</td>
+              <td>Полуфабрикат повторяется по сети.</td>
+            </tr>
+
+            <tr>
+              <td class="point"><span class="badge ch3">Склад Кухня ЧР3</span></td>
+              <td>Сыр творожный</td>
+              <td class="num" data-value="72.65">72,65</td>
+              <td>кг</td>
+              <td class="num" data-value="32842.79">32 842,79</td>
+              <td>Часто используемый и дорогой товар.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch3">Склад Кухня ЧР3</span></td>
+              <td>Гребешок на створке</td>
+              <td class="num" data-value="575">575</td>
+              <td>шт</td>
+              <td class="num" data-value="31752.32">31 752,32</td>
+              <td>Дорогой продукт поштучно.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch3">Склад Кухня ЧР3</span></td>
+              <td>Еж морской</td>
+              <td class="num" data-value="396">396</td>
+              <td>шт</td>
+              <td class="num" data-value="29936.12">29 936,12</td>
+              <td>Один из главных проблемных товаров по сети.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch3">Склад Кухня ЧР3</span></td>
+              <td>Креветки северные 70–90 в/м</td>
+              <td class="num" data-value="19.21">19,21</td>
+              <td>кг</td>
+              <td class="num" data-value="23654.33">23 654,33</td>
+              <td>Повторяемый товар по сети.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch3">Склад Кухня ЧР3</span></td>
+              <td>Огурцы</td>
+              <td class="num" data-value="95.58">95,58</td>
+              <td>кг</td>
+              <td class="num" data-value="18377.68">18 377,68</td>
+              <td>Вероятны неучтенные отходы.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch3">Склад Кухня ЧР3</span></td>
+              <td>Авокадо</td>
+              <td class="num" data-value="44.25">44,25</td>
+              <td>кг</td>
+              <td class="num" data-value="17964.31">17 964,31</td>
+              <td>Скоропорт и большие отходы при чистке.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch3">Склад Кухня ЧР3</span></td>
+              <td>Угорь жареный (фарш) п/ф ФК</td>
+              <td class="num" data-value="8.96">8,96</td>
+              <td>кг</td>
+              <td class="num" data-value="14914.92">14 914,92</td>
+              <td>Полуфабрикат и повторяется по сети.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch3">Склад Кухня ЧР3</span></td>
+              <td>Гребешок филе с/м</td>
+              <td class="num" data-value="5.54">5,54</td>
+              <td>кг</td>
+              <td class="num" data-value="12846.92">12 846,92</td>
+              <td>Похоже на системную ошибку учета.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch3">Склад Кухня ЧР3</span></td>
+              <td>Сыр пармезан</td>
+              <td class="num" data-value="8.58">8,58</td>
+              <td>кг</td>
+              <td class="num" data-value="12808.91">12 808,91</td>
+              <td>Минус появляется из-за неточного списания.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch3">Склад Кухня ЧР3</span></td>
+              <td>Устрица дорогая</td>
+              <td class="num" data-value="85">85</td>
+              <td>шт</td>
+              <td class="num" data-value="12325.00">12 325,00</td>
+              <td>Нужен контроль выдачи, возвратов и списаний.</td>
+            </tr>
+
+            <tr>
+              <td class="point"><span class="badge ch6">Склад Кухня ЧР6</span></td>
+              <td>Еж морской</td>
+              <td class="num" data-value="740">740</td>
+              <td>шт</td>
+              <td class="num" data-value="53533.99">53 533,99</td>
+              <td>Самая крупная точечная недостача ежа по сети.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch6">Склад Кухня ЧР6</span></td>
+              <td>Сыр творожный</td>
+              <td class="num" data-value="59.71">59,71</td>
+              <td>кг</td>
+              <td class="num" data-value="26871.65">26 871,65</td>
+              <td>Повторяемый товар по сети.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch6">Склад Кухня ЧР6</span></td>
+              <td>Сливки 22%</td>
+              <td class="num" data-value="65">65,00</td>
+              <td>л</td>
+              <td class="num" data-value="24248.73">24 248,73</td>
+              <td>Повторяется почти везде.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch6">Склад Кухня ЧР6</span></td>
+              <td>Огурцы</td>
+              <td class="num" data-value="108.56">108,56</td>
+              <td>кг</td>
+              <td class="num" data-value="21153.46">21 153,46</td>
+              <td>Похоже на неоформленные отходы и брак.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch6">Склад Кухня ЧР6</span></td>
+              <td>Угорь жареный (фарш) п/ф ФК</td>
+              <td class="num" data-value="9.06">9,06</td>
+              <td>кг</td>
+              <td class="num" data-value="15123.58">15 123,58</td>
+              <td>Вероятна проблема учета.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch6">Склад Кухня ЧР6</span></td>
+              <td>Авокадо</td>
+              <td class="num" data-value="34.07">34,07</td>
+              <td>кг</td>
+              <td class="num" data-value="13736.30">13 736,30</td>
+              <td>Нужен ежедневный учет отходов.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch6">Склад Кухня ЧР6</span></td>
+              <td>Соус Трюфельный п/ф ФК</td>
+              <td class="num" data-value="16.25">16,25</td>
+              <td>кг</td>
+              <td class="num" data-value="13525.16">13 525,16</td>
+              <td>Провалы между производством, перемещением и списанием.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch6">Склад Кухня ЧР6</span></td>
+              <td>Креветки Лангустины вареные п/ф ФК</td>
+              <td class="num" data-value="7.50">7,50</td>
+              <td>кг</td>
+              <td class="num" data-value="13358.13">13 358,13</td>
+              <td>Сначала проверить документы перемещений и списаний.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch6">Склад Кухня ЧР6</span></td>
+              <td>Бульон Том Ям база п/ф ФК</td>
+              <td class="num" data-value="90.66">90,66</td>
+              <td>кг</td>
+              <td class="num" data-value="12629.46">12 629,46</td>
+              <td>Похоже на не доведенные до учета списания.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch6">Склад Кухня ЧР6</span></td>
+              <td>Гребешок филе с/м</td>
+              <td class="num" data-value="4.37">4,37</td>
+              <td>кг</td>
+              <td class="num" data-value="10141.05">10 141,05</td>
+              <td>Товар в недостачах на всех точках.</td>
+            </tr>
+
+            <tr>
+              <td class="point"><span class="badge ch5">Склад Кухня ЧР5</span></td>
+              <td>Сыр творожный</td>
+              <td class="num" data-value="60.56">60,56</td>
+              <td>кг</td>
+              <td class="num" data-value="27036.87">27 036,87</td>
+              <td>Повторяется по сети.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch5">Склад Кухня ЧР5</span></td>
+              <td>Угорь жареный (фарш) п/ф ФК</td>
+              <td class="num" data-value="11.70">11,70</td>
+              <td>кг</td>
+              <td class="num" data-value="19498.15">19 498,15</td>
+              <td>Вероятнее всего проседают перемещения и списания.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch5">Склад Кухня ЧР5</span></td>
+              <td>Креветки северные 70–90 в/м</td>
+              <td class="num" data-value="12.64">12,64</td>
+              <td>кг</td>
+              <td class="num" data-value="15543.67">15 543,67</td>
+              <td>Дорогая позиция, повторяемость по сети.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch5">Склад Кухня ЧР5</span></td>
+              <td>Огурцы</td>
+              <td class="num" data-value="53.50">53,50</td>
+              <td>кг</td>
+              <td class="num" data-value="10527.35">10 527,35</td>
+              <td>Похоже на неоформленные отходы заготовок.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch5">Склад Кухня ЧР5</span></td>
+              <td>Устрица дешевая</td>
+              <td class="num" data-value="106">106</td>
+              <td>шт</td>
+              <td class="num" data-value="8553.85">8 553,85</td>
+              <td>Проверить контроль выдачи и списания по партиям.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch5">Склад Кухня ЧР5</span></td>
+              <td>Еж морской</td>
+              <td class="num" data-value="85">85</td>
+              <td>шт</td>
+              <td class="num" data-value="7242.22">7 242,22</td>
+              <td>Даже меньший минус важен как часть системной проблемы.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch5">Склад Кухня ЧР5</span></td>
+              <td>Сливки 22%</td>
+              <td class="num" data-value="16.69">16,69</td>
+              <td>л</td>
+              <td class="num" data-value="6556.00">6 556,00</td>
+              <td>Нужен единый способ списания ежедневного расхода.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch5">Склад Кухня ЧР5</span></td>
+              <td>Икра масаго оранжевая</td>
+              <td class="num" data-value="5.67">5,67</td>
+              <td>кг</td>
+              <td class="num" data-value="6304.31">6 304,31</td>
+              <td>Часто теряется из-за неточного учета порций.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch5">Склад Кухня ЧР5</span></td>
+              <td>Микрозелень</td>
+              <td class="num" data-value="0.57">0,57</td>
+              <td>кг</td>
+              <td class="num" data-value="4822.95">4 822,95</td>
+              <td>Даже малый объем дает большой минус в деньгах.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge ch5">Склад Кухня ЧР5</span></td>
+              <td>Чипсы креветочные</td>
+              <td class="num" data-value="10.18">10,18</td>
+              <td>кг</td>
+              <td class="num" data-value="4065.40">4 065,40</td>
+              <td>Не скоропорт, поэтому минус чаще связан с учетом.</td>
+            </tr>
+
+            <tr>
+              <td class="point"><span class="badge fk">ФК Кухня основ. склад</span></td>
+              <td>Краб клешни с/м</td>
+              <td class="num" data-value="2.40">2,40</td>
+              <td>кг</td>
+              <td class="num" data-value="7544.45">7 544,45</td>
+              <td>Даже несколько килограммов дают заметные потери.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge fk">ФК Кухня основ. склад</span></td>
+              <td>Гребешок филе с/м</td>
+              <td class="num" data-value="3.00">3,00</td>
+              <td>кг</td>
+              <td class="num" data-value="6960.00">6 960,00</td>
+              <td>Товар выглядит системным по сети.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge fk">ФК Кухня основ. склад</span></td>
+              <td>Угорь жареный с/м</td>
+              <td class="num" data-value="3.71">3,71</td>
+              <td>кг</td>
+              <td class="num" data-value="5515.50">5 515,50</td>
+              <td>Проверить учет выдачи и перемещений в точки.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge fk">ФК Кухня основ. склад</span></td>
+              <td>Кета с/м</td>
+              <td class="num" data-value="8.22">8,22</td>
+              <td>кг</td>
+              <td class="num" data-value="5271.54">5 271,54</td>
+              <td>Потери на рыбе часто связаны с перемещениями и браком.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge fk">ФК Кухня основ. склад</span></td>
+              <td>Анчоусы филе консервированные</td>
+              <td class="num" data-value="1.20">1,20</td>
+              <td>кг</td>
+              <td class="num" data-value="4380.09">4 380,09</td>
+              <td>Минус обычно связан с учетом упаковок и частичным использованием.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge fk">ФК Кухня основ. склад</span></td>
+              <td>Креветки ваннамей б/г 31/40 с/м</td>
+              <td class="num" data-value="4.18">4,18</td>
+              <td>кг</td>
+              <td class="num" data-value="3742.34">3 742,34</td>
+              <td>Нужен единый порядок учета разморозки и остатка.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge fk">ФК Кухня основ. склад</span></td>
+              <td>Блины с/м</td>
+              <td class="num" data-value="7.50">7,50</td>
+              <td>кг</td>
+              <td class="num" data-value="2460.00">2 460,00</td>
+              <td>Сигнал о дисциплине учета на складе.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge fk">ФК Кухня основ. склад</span></td>
+              <td>Сахар песок</td>
+              <td class="num" data-value="35.74">35,74</td>
+              <td>кг</td>
+              <td class="num" data-value="2423.26">2 423,26</td>
+              <td>Минус обычно означает бытовые списания мимо учета.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge fk">ФК Кухня основ. склад</span></td>
+              <td>Тунец филе стейк (кусочки) с/м</td>
+              <td class="num" data-value="3.93">3,93</td>
+              <td>кг</td>
+              <td class="num" data-value="2342.99">2 342,99</td>
+              <td>Важно сопоставить выдачу со списанием в производство и точки.</td>
+            </tr>
+            <tr>
+              <td class="point"><span class="badge fk">ФК Кухня основ. склад</span></td>
+              <td>Кальмар филе с/м</td>
+              <td class="num" data-value="3.11">3,11</td>
+              <td>кг</td>
+              <td class="num" data-value="2152.91">2 152,91</td>
+              <td>Потери небольшие, но учет должен быть ровным.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Сортировка работает по нажатию на заголовок столбца. Поиск ищет по всем полям таблицы.
+    </div>
+  </div>
+
+  <script>
+    const table = document.getElementById('inventoryTable');
+    const tbody = table.querySelector('tbody');
+    const headers = table.querySelectorAll('thead th');
+    const searchInput = document.getElementById('searchInput');
+    const totalRowsEl = document.getElementById('totalRows');
+    const visibleRowsEl = document.getElementById('visibleRows');
+
+    let sortDirection = {};
+
+    function updateCounters() {
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      const visibleRows = rows.filter(row => !row.classList.contains('hidden-row'));
+      totalRowsEl.textContent = rows.length;
+      visibleRowsEl.textContent = visibleRows.length;
+    }
+
+    function getCellValue(row, index, type) {
+      const cell = row.children[index];
+      if (type === 'number') {
+        const numericCell = cell.getAttribute('data-value') ? cell : cell.querySelector('[data-value]');
+        if (numericCell) {
+          return parseFloat(numericCell.getAttribute('data-value')) || 0;
+        }
+        const raw = cell.textContent.trim()
+          .replace(/\s/g, '')
+          .replace(',', '.');
+        return parseFloat(raw) || 0;
+      }
+      return cell.textContent.trim().toLowerCase();
+    }
+
+    headers.forEach((header, index) => {
+      header.addEventListener('click', () => {
+        const type = header.dataset.type || 'text';
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        sortDirection[index] = !sortDirection[index];
+
+        rows.sort((a, b) => {
+          const aVal = getCellValue(a, index, type);
+          const bVal = getCellValue(b, index, type);
+
+          if (type === 'number') {
+            return sortDirection[index] ? aVal - bVal : bVal - aVal;
+          }
+
+          if (aVal < bVal) return sortDirection[index] ? -1 : 1;
+          if (aVal > bVal) return sortDirection[index] ? 1 : -1;
+          return 0;
+        });
+
+        rows.forEach(row => tbody.appendChild(row));
+
+        headers.forEach(h => {
+          h.querySelector('.sort-indicator').textContent = '↕';
+        });
+        header.querySelector('.sort-indicator').textContent = sortDirection[index] ? '↑' : '↓';
+      });
+    });
+
+    searchInput.addEventListener('input', function () {
+      const query = this.value.trim().toLowerCase();
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        if (text.includes(query)) {
+          row.classList.remove('hidden-row');
+        } else {
+          row.classList.add('hidden-row');
+        }
+      });
+
+      updateCounters();
+    });
+
+    updateCounters();
+  </script>
+</body>
+</html>
